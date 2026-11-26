@@ -21,4 +21,5 @@ service\.trustonic  u:object_r:vendor_file:s0
 /system/bin/crash_dump64  u:object_r:crash_dump_exec:s0
 /system/bin/hw/android\.hardware\.health-service\.example_recovery  u:object_r:hal_health_default_exec:s0
 /system/etc/selinux/kansas_file_contexts u:object_r:file_contexts_file:s0
+/dev/block/by-name/persist    u:object_r:persist_block_device:s0
 #/vendor/bin/init\.mmi\.backup\.trustlet\.sh u:object_r:trustlet_backup_exec:s0

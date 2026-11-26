@@ -30,33 +30,16 @@ on post-fs
     symlink /dev/block/by-name/preloader_b /dev/block/by-name/preloader_ufs_b
     symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
-    wait /dev/block/by-name/persist 5
-    mkdir /mnt/vendor/persist 0771 system system
-    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist
-    mkdir /mnt/vendor/persist/mcRegistry 0771 system system
-    mkdir /mnt/vendor/persist/mobicore 0770 system system
-    chown system system /mnt/vendor/persist
-    chown system system /mnt/vendor/persist/mcRegistry
-    chown system system /mnt/vendor/persist/mobicore
-    chmod 0771 /mnt/vendor/persist
-    chmod 0771 /mnt/vendor/persist/mcRegistry
-    chmod 0770 /mnt/vendor/persist/mobicore
-    restorecon /mnt/vendor/persist
-    restorecon /mnt/vendor/persist/mcRegistry
-    restorecon /mnt/vendor/persist/mobicore
     mkdir /mnt/vendor/tzapp 0755 root root
     mount ext4 /dev/block/by-name/tzapp_a /mnt/vendor/tzapp
     restorecon_recursive /system
     restorecon_recursive /vendor
-    start trustlet_backup
+    
+on property:twrp.modules.loaded=true
+    start mount_persist    
 
-service trustlet_backup /system/bin/init.mmi.backup.trustlet.sh
-    class main
-    user root
-    group root system
-    oneshot
-    disabled
-    seclabel u:r:recovery:s0
+on property:init.svc.mount_persist=stopped
+    start trustlet_backup
 
 on property:init.svc.trustlet_backup=stopped
     start mobicore
@@ -75,6 +58,22 @@ on property:init.svc.tee-1-1=running
 
 on property:init.svc.vendor.keymint-trustonic=running
     start keystore2
+
+service mount_persist /system/bin/mount_persist.sh
+    class main
+    user root
+    group root system
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
+service trustlet_backup /system/bin/init.mmi.backup.trustlet.sh
+    class main
+    user root
+    group root system
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
 
 service tee-1-1 /vendor/bin/hw/vendor.trustonic.tee@1.1-service
     class hal

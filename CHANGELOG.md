@@ -1,8 +1,21 @@
 # Changelog
 # Kansas TWRP – Development Changelog
 
-## November 19, 2026
+## November 25, 2026
+### Fixed
+- Added `mount_persist.sh` to mount the persist partition at `/mnt/vendor/persist`.
+- Added an init service to execute the persist mount script.
+- Changed the startup trigger to `twrp.modules.loaded=true` so persist mounts after TWRP loads its modules.
+- Added the SELinux file context for `persist_block_device`.
+- Added the corresponding `persist_block_device` SELinux type declaration.
+- Verified automatic persist mounting after recovery startup.
 
+### Backup##Needs Attention##
+- Fix the `/persist` mount conflict (`Device or resource busy`) during backup.
+- Fix TWRP's inability to locate `/mnt/vendor/persist` for backup size calculations.
+- Verify persist backup and restore functionality.
+
+## November 19, 2026
 ### Fixed
 - Fixed MTP FunctionFS initialization in AIO compatibility mode.
 - Added EP0 control endpoint handling and descriptor initialization before opening MTP data endpoints.
@@ -14,8 +27,8 @@
 ### To Do
 - [ ] Review and identify missing partitions in **Wipe → Advanced Wipe**.
 - [ ] Verify available partition names, mount points, and wipe functionality.
-- [ ] Test MTP file transfers in both directions.
-- [ ] Fix MTP initialization when entering TWRP with the USB cable already connected. Currently, reconnecting the cable after boot and pressing Enable MTP restores connectivity.
+- [x ] Test MTP file transfers in both directions.
+- [x ] Fix MTP initialization when entering TWRP with the USB cable already connected. Currently, reconnecting the cable after boot and pressing Enable MTP restores connectivity.
 
 To Do: Historical To Do Items
 Fix MTP — get MTP working in recovery (service start, storage visible to PC, stable connect).
