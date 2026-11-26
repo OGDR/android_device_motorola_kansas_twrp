@@ -1,6 +1,9 @@
 # Changelog
 # Kansas TWRP – Development Changelog
 
+## November 26, 2026
+fixed /persist` mount conflict (`Device or resource busy`) during backup by commenting out deleting the obselete '/persist' entry to eliminate"Devive resource busy" mount error. Alo took it out of twrp.flags. This the old obsolete way--> new way is mnt/vendor/persist
+
 ## November 25, 2026
 ### Fixed
 - Added `mount_persist.sh` to mount the persist partition at `/mnt/vendor/persist`.

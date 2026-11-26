@@ -71,7 +71,7 @@
 # Misc / Firmware / Protect
 # ============================================================
 /misc              emmc    /dev/block/by-name/misc              flags=display="misc";backup=0
-/persist           ext4    /dev/block/by-name/persist           flags=display="Persist";backup=1
+#/persist           ext4    /dev/block/by-name/persist           flags=display="Persist";backup=1
 /nvcfg             ext4    /dev/block/by-name/nvcfg             flags=display="NvCfg";backup=1
 /nvdata            ext4    /dev/block/by-name/nvdata            flags=display="NvData";backup=1
 /nvram             emmc    /dev/block/by-name/nvram             flags=display="NvRAM";backup=1
