@@ -1,8 +1,20 @@
 # Changelog
 # Kansas TWRP – Development Changelog
 
+## November 30, 2026
+
+Fixed Vendor Persist mounting and partition path handling.
+
+Fixed nested backup archive directory creation.
+
+Added support for full partition path matching and nested mount-point paths.
+
+Fixed Vendor Persist backup and restore.
+
+Verified successful Vendor Persist backup and restore testing.
+
 ## November 26, 2026
-fixed /persist` mount conflict (`Device or resource busy`) during backup by commenting out deleting the obselete '/persist' entry to eliminate"Devive resource busy" mount error. Alo took it out of twrp.flags. This the old obsolete way--> new way is mnt/vendor/persist
+fixed /persist` mount conflict (`Device or resource busy`) during backup by commenting out deleting the obselete '/persist' entry to eliminate"Device resource busy" mount error. Also took it out of twrp.flags. This the old obsolete way--> new way is mnt/vendor/persist
 
 ## November 25, 2026
 ### Fixed
