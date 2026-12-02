@@ -1,6 +1,9 @@
 # Changelog
 # Kansas TWRP – Development Changelog
 
+## December 1, 2026
+Added and enabled MicroSD card and USB OTG support (hardware testing pending).
+
 ## November 30, 2026
 
 Fixed Vendor Persist mounting and partition path handling.
