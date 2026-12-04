@@ -1,6 +1,14 @@
 # Changelog
 # Kansas TWRP – Development Changelog
 
+## December 4, 2026
+Update Kansas TWRP configuration and recovery support
+
+- Restore the two previously commented configuration lines
+- Update Super partition backup handling to prevent duplicate selection
+- Update SD card and USB OTG enablement settings
+- Include latest recovery and backup-related fixes
+
 ## December 1, 2026
 Added and enabled MicroSD card and USB OTG support (hardware testing pending).
 

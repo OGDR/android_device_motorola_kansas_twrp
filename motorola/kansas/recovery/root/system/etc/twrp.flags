@@ -22,13 +22,13 @@
 # ============================================================
 # Super
 # ============================================================
-/super             emmc    /dev/block/by-name/super             flags=display="Super";backup=1;flashimg=1
+/super             emmc    /dev/block/by-name/super             flags=display="Super";flashimg=1
 
 # ============================================================
 # Logical partitions (erofs + ext4 fallback)
 # ============================================================
 /system_root            erofs   system                              flags=display="System";logical;backup=1;wipeingui;canbewiped
-/system_root            ext4    system                               flags=display="System";logical;backup=1;wipeingui;canbewiped
+/system_root            ext4    system                               flags=display="System";logical;wipeingui;canbewiped
 
 /system_ext        erofs   system_ext                          flags=display="System Ext";logical;backup=1;wipeingui;canbewiped
 /system_ext        ext4    system_ext                          flags=display="System Ext";logical;backup=1;wipeingui;canbewiped
@@ -85,6 +85,6 @@
 /mnt/vendor/persist ext4 /dev/block/by-name/persist flags=display="Vendor Persist";backup=1
 
 # TWRP storage devices for GUI
-#/external_sd  auto  /devices/platform/soc/11240000.mmc*  flags=display="MicroSD";storage;wipeingui;removable
-#/usb-otg      auto  /devices/platform/usb_xhci*          flags=display="USB OTG";storage;wipeingui;removable
-#/usb-otg      auto  /devices/platform/soc/11201000.usb0/11200000.xhci*  flags=display="USB OTG";storage;wipeingui;removable
+/external_sd  auto  /devices/platform/soc/11240000.mmc*  flags=display="MicroSD";storage;wipeingui;removable
+/usb-otg      auto  /devices/platform/usb_xhci*          flags=display="USB OTG";storage;wipeingui;removable
+/usb-otg      auto  /devices/platform/soc/11201000.usb0/11200000.xhci*  flags=display="USB OTG";storage;wipeingui;removable
