@@ -7,6 +7,12 @@ Kansas XT2513-1
 MediaTek MT6835
 Android 16
 
+### XDA Support Thread
+
+[RETUS Android 16 Firmware, Custom TWRP & Optional KernelSU](https://xdaforums.com/t/firmware-recovery-kansas-motorola-moto-g-5g-2025-xt2513-1-retus-android-16-erofs-optional-kernelsu-custom-twrp.4811478/)
+
+---
+
 =================================================
 KANSAS TWRP STATUS
 =================================================
